@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloveData - AI-Powered Transaction Enrichment</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- SheetJS for Excel processing -->
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+        }
+        /* Spinner animation */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3b82f6;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .tab-active {
+            border-color: #3b82f6;
+            color: #3b82f6;
+            background-color: #eff6ff;
+        }
+        .nav-active {
+            color: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-sm fixed top-0 left-0 right-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" id="logo-link" class="flex items-center space-x-3">
+                <img src="https://i.ibb.co/7v2h1bF/Clove-Data-Logo-Design.jpg" alt="CloveData Logo" class="w-8 h-8 object-contain">
+                <span class="text-2xl font-bold text-gray-900">CloveData</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#use-cases" id="nav-use-cases" class="text-gray-600 hover:text-blue-600 transition-colors">Use Cases</a>
+                <a href="#features" id="nav-features" class="text-gray-600 hover:text-blue-600 transition-colors">Features</a>
+                <a href="#benefits" id="nav-benefits" class="text-gray-600 hover:text-blue-600 transition-colors">Benefits</a>
+                <a href="#contact" id="nav-contact" class="text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
+            </nav>
+            <a href="#contact" class="hidden md:inline-block bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700 transition-transform transform hover:scale-105">
+                Request Demo
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-white/80 backdrop-blur-sm">
+            <a href="#use-cases" class="nav-mobile-link block py-2 text-gray-600 hover:text-blue-600">Use Cases</a>
+            <a href="#features" class="nav-mobile-link block py-2 text-gray-600 hover:text-blue-600">Features</a>
+            <a href="#benefits" class="nav-mobile-link block py-2 text-gray-600 hover:text-blue-600">Benefits</a>
+            <a href="#contact" class="nav-mobile-link block py-2 text-gray-600 hover:text-blue-600">Contact</a>
+            <a href="#contact" class="nav-mobile-link mt-4 block w-full text-center bg-blue-600 text-white font-semibold px-5 py-2 rounded-lg hover:bg-blue-700">
+                Request Demo
+            </a>
+        </div>
+    </header>
+
+    <div id="home-page">
+        <main>
+            <!-- Hero Section -->
+            <section class="relative pt-32 pb-20 md:pt-48 md:pb-32 bg-white overflow-hidden">
+                <div class="absolute inset-0 -z-10">
+                    <div class="absolute top-0 right-0 w-1/2 h-full bg-blue-50/50 rounded-bl-full"></div>
+                    <div class="absolute bottom-0 left-0 w-1/2 h-1/2 bg-gray-50/50 rounded-tr-full"></div>
+                </div>
+                <div class="container mx-auto px-6 text-center">
+                    <h1 class="text-4xl md:text-6xl font-bold text-gray-900 leading-tight">
+                        Go Beyond the Transaction
+                    </h1>
+                    <p class="mt-6 text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                        CloveData helps banks and fintechs turn raw card transactions into rich, actionable insights with our AI-powered categorization and enrichment engine.
+                    </p>
+                    <div class="mt-10 flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                        <a href="#contact" class="w-full sm:w-auto bg-blue-600 text-white font-semibold px-8 py-4 rounded-lg hover:bg-blue-700 transition-transform transform hover:scale-105 shadow-lg">
+                            Request Demo
+                        </a>
+                        <a href="#how-it-works" class="w-full sm:w-auto bg-white text-blue-600 font-semibold px-8 py-4 rounded-lg hover:bg-gray-100 transition-colors border border-gray-300 shadow-lg">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- How It Works Section -->
+            <section id="how-it-works" class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">How It Works</h2>
+                        <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Transforming complex data is simple with our three-step process.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-12 text-center">
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full p-6 mb-6"><i data-lucide="database" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">1. Connect Data</h3>
+                            <p class="text-gray-600">Securely connect your raw transaction data streams and our local brand database.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full p-6 mb-6"><i data-lucide="bot" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">2. AI Enrichment</h3>
+                            <p class="text-gray-600">Our AI checks your database first, then enriches any unknown transactions.</p>
+                        </div>
+                        <div class="flex flex-col items-center">
+                            <div class="bg-blue-100 text-blue-600 rounded-full p-6 mb-6"><i data-lucide="search-check" class="w-10 h-10"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">3. Deliver Insights</h3>
+                            <p class="text-gray-600">Receive structured data with real logos to power your applications.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gemini API Demo Section -->
+            <section id="demo" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">See Our AI in Action</h2>
+                        <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Enter a raw transaction description or upload a file to see how we clarify it in real-time.</p>
+                    </div>
+                    <div class="max-w-2xl mx-auto">
+                        <!-- Tabs -->
+                        <div class="flex border-b border-gray-200 mb-6">
+                            <div class="flex items-center relative group">
+                                <button id="single-tab" class="px-6 py-3 font-semibold text-gray-600 border-b-2 tab-active">Single Transaction</button>
+                                <i id="single-info-icon" data-lucide="info" class="w-4 h-4 text-gray-400 ml-2 cursor-pointer"></i>
+                                <div id="single-info-tooltip" class="absolute bottom-full mb-2 w-72 bg-gray-800 text-white text-sm rounded-lg p-3 hidden z-10">
+                                    <p class="font-bold mb-1">How to find a raw description:</p>
+                                    <ol class="list-decimal list-inside space-y-1">
+                                        <li>Open the SMS app on your phone.</li>
+                                        <li>Find a recent transaction message from your bank.</li>
+                                        <li>Copy the cryptic part (e.g., "MCDONALDS 8432 RIYADH SA") and paste it here.</li>
+                                    </ol>
+                                </div>
+                            </div>
+                             <div class="flex items-center relative group">
+                                <button id="bulk-tab" class="px-6 py-3 font-semibold text-gray-600 border-b-2 border-transparent">Bulk Upload</button>
+                                <i id="bulk-info-icon" data-lucide="info" class="w-4 h-4 text-gray-400 ml-2 cursor-pointer"></i>
+                                <div id="bulk-info-tooltip" class="absolute bottom-full mb-2 w-72 bg-gray-800 text-white text-sm rounded-lg p-3 hidden z-10">
+                                    <p class="font-bold mb-1">File requirements:</p>
+                                    <ul class="list-disc list-inside space-y-1">
+                                        <li>Must be an Excel (.xlsx) or .csv file.</li>
+                                        <li>Should contain one column of raw transaction descriptions.</li>
+                                        <li>No header row is needed.</li>
+                                        <li>We will only enrich the first 10 rows for this demo.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Single Transaction Panel -->
+                        <div id="single-panel">
+                            <div class="flex flex-col sm:flex-row gap-4">
+                                <input id="transaction-input" type="text" placeholder="e.g., mcdonalds riyadh" class="flex-grow w-full bg-white border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button id="clarify-button" class="w-full sm:w-auto bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2">
+                                    <i data-lucide="sparkles" class="w-5 h-5"></i>
+                                    <span>Clarify</span>
+                                </button>
+                            </div>
+                            <div id="clarify-result" class="mt-8 min-h-[120px] flex items-center justify-center"></div>
+                            <div id="report-success-message" class="hidden mt-4 p-3 bg-green-100 text-green-800 border border-green-200 rounded-lg text-center"></div>
+                        </div>
+
+                        <!-- Bulk Upload Panel -->
+                        <div id="bulk-panel" class="hidden">
+                            <div id="upload-area" class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center cursor-pointer hover:border-blue-500 hover:bg-blue-50 transition-colors">
+                                <i data-lucide="upload-cloud" class="w-12 h-12 mx-auto text-gray-400"></i>
+                                <p class="mt-4 text-lg font-semibold text-gray-700">Click to upload or drag and drop</p>
+                                <p class="mt-1 text-sm text-gray-500">Excel (.xlsx) or CSV files</p>
+                                <input type="file" id="file-input" class="hidden" accept=".xlsx, .csv">
+                            </div>
+                            <div id="bulk-progress" class="hidden mt-6 text-center">
+                                <p id="progress-text" class="font-semibold mb-2"></p>
+                                <div class="w-full bg-gray-200 rounded-full h-2.5">
+                                    <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div id="bulk-result" class="hidden mt-6 text-center">
+                                 <button id="download-button" class="w-full sm:w-auto bg-green-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-green-700 transition-colors flex items-center justify-center space-x-2 mx-auto">
+                                    <i data-lucide="download" class="w-5 h-5"></i>
+                                    <span>Download Enriched File</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section id="features" class="py-20 bg-gray-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">Powerful Features, Clear Results</h2>
+                        <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">Everything you need to understand customer spending.</p>
+                    </div>
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div class="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="bg-blue-100 text-blue-600 rounded-lg w-12 h-12 flex items-center justify-center mb-5"><i data-lucide="layout-grid" class="w-6 h-6"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">Enriched Categories</h3>
+                            <p class="text-gray-600">Go beyond MCC codes with over 120 granular categories for deep spending analysis.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="bg-blue-100 text-blue-600 rounded-lg w-12 h-12 flex items-center justify-center mb-5"><i data-lucide="store" class="w-6 h-6"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">Merchant Detection</h3>
+                            <p class="text-gray-600">We clean up messy transaction strings and identify the correct merchant name and logo.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="bg-blue-100 text-blue-600 rounded-lg w-12 h-12 flex items-center justify-center mb-5"><i data-lucide="leaf" class="w-6 h-6"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">Carbon Footprint</h3>
+                            <p class="text-gray-600">Provide actionable insights into the environmental impact of spending.</p>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg border border-gray-200 hover:shadow-xl hover:-translate-y-1 transition-all">
+                            <div class="bg-blue-100 text-blue-600 rounded-lg w-12 h-12 flex items-center justify-center mb-5"><i data-lucide="refresh-cw" class="w-6 h-6"></i></div>
+                            <h3 class="text-xl font-semibold mb-2">Subscription Detection</h3>
+                            <p class="text-gray-600">Automatically identify and track recurring payments for users.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Client Benefits Section -->
+            <section id="benefits" class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                     <div class="text-center mb-12">
+                        <h2 class="text-3xl md:text-4xl font-bold text-gray-900">From Messy Data to Actionable Insights</h2>
+                        <p class="mt-4 text-lg text-gray-600 max-w-2xl mx-auto">See how we transform cryptic transaction data into a clear, usable format.</p>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8 md:gap-16 items-start">
+                        <!-- Before Column -->
+                        <div class="hero-gradient border border-gray-200 rounded-xl p-6 shadow-md w-full space-y-4">
+                            <h4 class="font-semibold text-gray-700 text-lg">Before CloveData</h4>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <p class="font-mono text-sm text-gray-500 truncate">DANUBE S-MARKET 44 RIYADH</p>
+                                <p class="text-xs text-gray-400">Merchant: Unknown, Category: Misc.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <p class="font-mono text-sm text-gray-500 truncate">ALDREES PETROL 8123 JED</p>
+                                <p class="text-xs text-gray-400">Merchant: Unknown, Category: Misc.</p>
+                            </div>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <p class="font-mono text-sm text-gray-500 truncate">SHAHIDVIP*MBC SUBSCRI DUBAI</p>
+                                <p class="text-xs text-gray-400">Merchant: Unknown, Category: Misc.</p>
+                            </div>
+                        </div>
+                        <!-- After Column -->
+                        <div class="hero-gradient border border-blue-300 rounded-xl p-6 shadow-lg w-full space-y-4">
+                            <h4 class="font-semibold text-blue-600 text-lg">After CloveData</h4>
+                            <!-- Danube Example -->
+                            <div class="bg-white p-4 rounded-lg border border-blue-200">
+                               <div class="flex items-start space-x-4">
+                                    <img src="https://i.ibb.co/L89S01j/danube.png" alt="Danube Logo" class="w-16 h-16 rounded-lg bg-gray-200 object-contain">
+                                    <div class="flex-grow space-y-2">
+                                        <p class="font-bold text-lg text-gray-900">Danube</p>
+                                        <p class="text-sm text-gray-500">Groceries / Supermarket</p>
+                                        <a href="https://www.danube.sa" target="_blank" class="text-xs text-blue-500 hover:underline flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i>www.danube.sa</a>
+                                        <div class="flex items-center text-xs text-gray-500 gap-4 pt-1">
+                                            <div class="flex items-center gap-1"><i data-lucide="x-circle" class="w-4 h-4 text-gray-400"></i> Subscription</div>
+                                            <div class="flex items-center gap-1"><i data-lucide="leaf" class="w-4 h-4 text-green-600"></i> 0.3 kg CO₂e</div>
+                                        </div>
+                                    </div>
+                               </div>
+                            </div>
+                            <!-- Aldrees Example -->
+                            <div class="bg-white p-4 rounded-lg border border-blue-200">
+                               <div class="flex items-start space-x-4">
+                                    <img src="https://i.ibb.co/b6WXdYd/aldrees.png" alt="Aldrees Logo" class="w-16 h-16 rounded-lg bg-gray-200 object-contain">
+                                    <div class="flex-grow space-y-2">
+                                        <p class="font-bold text-lg text-gray-900">Aldrees</p>
+                                        <p class="text-sm text-gray-500">Transportation / Gas Station</p>
+                                        <a href="https://www.aldrees.com" target="_blank" class="text-xs text-blue-500 hover:underline flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i>www.aldrees.com</a>
+                                        <div class="flex items-center text-xs text-gray-500 gap-4 pt-1">
+                                            <div class="flex items-center gap-1"><i data-lucide="x-circle" class="w-4 h-4 text-gray-400"></i> Subscription</div>
+                                            <div class="flex items-center gap-1"><i data-lucide="leaf" class="w-4 h-4 text-green-600"></i> 2.3 kg CO₂e</div>
+                                        </div>
+                                    </div>
+                               </div>
+                            </div>
+                            <!-- Shahid VIP Example -->
+                            <div class="bg-white p-4 rounded-lg border border-blue-200">
+                               <div class="flex items-start space-x-4">
+                                    <img src="https://i.ibb.co/yQ2m5y9/shahid.png" alt="Shahid VIP Logo" class="w-16 h-16 rounded-lg bg-gray-200 object-contain">
+                                    <div class="flex-grow space-y-2">
+                                        <p class="font-bold text-lg text-gray-900">Shahid VIP</p>
+                                        <p class="text-sm text-gray-500">Entertainment / Streaming</p>
+                                        <a href="https://shahid.mbc.net" target="_blank" class="text-xs text-blue-500 hover:underline flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i>shahid.mbc.net</a>
+                                        <div class="flex items-center text-xs text-gray-500 gap-4 pt-1">
+                                            <div class="flex items-center gap-1"><i data-lucide="check-circle-2" class="w-4 h-4 text-green-500"></i> Subscription</div>
+                                            <div class="flex items-center gap-1"><i data-lucide="leaf" class="w-4 h-4 text-green-600"></i> 0.05 kg CO₂e</div>
+                                        </div>
+                                    </div>
+                               </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    </div>
+    
+    <div id="use-cases-page" class="hidden">
+        <main class="pt-24">
+            <section class="py-20 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-16">
+                        <h1 class="text-4xl md:text-5xl font-bold text-gray-900">Use Cases & Applications</h1>
+                        <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Discover how CloveData empowers banks and fintechs to build smarter, more engaging, and efficient financial products.</p>
+                    </div>
+
+                    <!-- Section 1: Customer Experience -->
+                    <div class="mb-20">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Enhancing Customer Experience & Personalization</h2>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="receipt" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Clear Transaction Histories</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A user sees "CofH LTD LDN" and is confused. We turn it into "Coffee House – London" with a logo and map.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Reduces chargebacks by up to 52% and cuts support calls by nearly 50%.</div>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="siren" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Personalized Financial Nudges</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">The app sends a notification: "You’ve spent 28% of your income on dining this month. Consider setting a budget."</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Boosts mobile app engagement by over 30% and builds long-term loyalty.</div>
+                            </div>
+                             <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="refresh-cw" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Subscription Management</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">Identifies recurring charges from "STRM-PRO" as "StreamPro Subscription – $9.99/month" with a one-click cancel option.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Eliminates bill shock, improves satisfaction, and reduces financial anxiety.</div>
+                            </div>
+                             <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="leaf" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Carbon Footprint Tracking</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">Analyzes flight and fuel data to estimate CO₂ emissions and suggests offsetting options, appealing to eco-conscious users.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Aligns with bank ESG goals and encourages positive brand perception.</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Operational Efficiency -->
+                    <div class="mb-20">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Improving Operational Efficiency & Reducing Costs</h2>
+                        <div class="grid md:grid-cols-2 gap-8">
+                             <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="phone-off" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Reduced Support Burden</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">With clear logos and names, customers recognize transactions instantly, reducing the need to call support.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Fewer support tickets, call center cost savings, and better CSAT scores.</div>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="shield-off" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Fewer Chargebacks</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">Clear merchant details (“Uber Eats – Boston” vs. “UBRT*123”) reduce disputes over unknown charges.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Reduces unnecessary refunds and protects margins for banks and merchants.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                     <!-- Section 3: Risk Management -->
+                    <div class="mb-20">
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Strengthening Risk Management</h2>
+                        <div class="grid md:grid-cols-2 gap-8">
+                             <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="shield-alert" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Smarter Fraud Detection</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A user spends in Cairo, then Paris 30 minutes later. Enriched location data flags this instantly.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Reduces fraud losses by up to 30% and improves detection precision.</div>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="file-check-2" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Advanced Underwriting</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A user with no credit history shows regular income and stable spending, supporting microloan eligibility.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Enables lending to thin-file customers and expands financial inclusion.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section 4: Revenue Growth -->
+                    <div>
+                        <h2 class="text-3xl font-bold text-gray-800 mb-8 text-center">Driving Revenue Growth & Strategic Differentiation</h2>
+                        <div class="grid md:grid-cols-2 gap-8">
+                             <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="target" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Precision Marketing</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A user who shops at REI receives eco-loan promotions and cashback offers at sustainable merchants.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Increases campaign relevance, boosts conversion rates, and enhances lifetime value.</div>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="trending-up" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Cross-Sell & Upsell Signals</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A customer shops at IKEA and buys home insurance. The bank offers a renovation loan.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Improves targeting of financial products and grows average revenue per user (ARPU).</div>
+                            </div>
+                              <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="lightbulb" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Innovative Products</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">Spending trends show a spike in pet care, so the bank introduces pet insurance in-app.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Launch features your competitors missed and accelerate your product roadmap.</div>
+                            </div>
+                            <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                                <div class="flex items-center mb-4">
+                                    <div class="bg-blue-100 text-blue-600 rounded-lg p-3 mr-4"><i data-lucide="banknote" class="w-6 h-6"></i></div>
+                                    <h3 class="text-xl font-semibold">Enabling BNPL & Embedded Finance</h3>
+                                </div>
+                                <p class="text-gray-600 mb-3">A car repair shop POS integrates with your partner bank to offer instant repair loans based on transaction history.</p>
+                                <div class="bg-green-50 text-green-800 p-3 rounded-lg text-sm"><strong>Benefit:</strong> Grows BNPL adoption safely and enables contextual financing.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="footer-container">
+         <footer id="contact" class="bg-gray-900 text-white">
+            <div class="container mx-auto px-6 py-16">
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div>
+                        <h2 class="text-3xl font-bold">Ready to Enrich Your Data?</h2>
+                        <p class="mt-4 text-gray-400">Let's talk about how CloveData can help you unlock the value hidden in your transaction data. Fill out the form or email us directly.</p>
+                        <div class="mt-8 space-y-4">
+                            <p class="flex items-center"><i data-lucide="mail" class="w-5 h-5 mr-3 text-blue-400"></i><a href="mailto:team@clovedata.ai" class="hover:text-blue-400">team@clovedata.ai</a></p>
+                            <p class="flex items-center"><i data-lucide="phone" class="w-5 h-5 mr-3 text-blue-400"></i><span>+966566998130</span></p>
+                        </div>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-lg">
+                        <form id="contact-form" action="https://formspree.io/f/mjkoaryp" method="POST">
+                            <div class="mb-4">
+                                <label for="name" class="block text-gray-300 mb-2">Full Name</label>
+                                <input type="text" id="name" name="name" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white" required>
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="block text-gray-300 mb-2">Work Email</label>
+                                <input type="email" id="email" name="email" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white" required>
+                            </div>
+                             <div class="mb-2">
+                                <label for="message" class="block text-gray-300 mb-2">Message</label>
+                                <textarea id="message" name="message" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500 text-white" required></textarea>
+                            </div>
+                            <div class="mb-6 text-right">
+                                <button type="button" id="generate-message-button" class="text-sm text-blue-400 hover:text-blue-300 flex items-center gap-1">
+                                    <i data-lucide="sparkles" class="w-4 h-4"></i> Help me write
+                                </button>
+                            </div>
+                            <button type="submit" id="contact-submit-button" class="w-full bg-blue-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                                Send Message
+                            </button>
+                        </form>
+                         <p id="contact-success-message" class="hidden mt-4 text-center text-green-400">Your message has been sent successfully!</p>
+                    </div>
+                </div>
+                <div class="mt-16 pt-8 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-center">
+                    <p class="text-gray-500">&copy; 2025 CloveData LLC. All rights reserved.</p>
+                    <div class="flex space-x-6 mt-4 sm:mt-0">
+                        <a href="https://www.linkedin.com/company/clovedata/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-white"><i data-lucide="linkedin" class="w-6 h-6"></i></a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Report Details Modal -->
+    <div id="report-modal" class="fixed inset-0 bg-gray-900 bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md m-4">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-xl font-bold text-gray-800">Report Incorrect Details</h3>
+                <button id="close-modal-button" class="text-gray-500 hover:text-gray-800">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <form id="report-form">
+                <div class="space-y-4">
+                    <div>
+                        <label for="report-merchant" class="block text-sm font-medium text-gray-700">Merchant Name</label>
+                        <input type="text" id="report-merchant" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="report-category" class="block text-sm font-medium text-gray-700">Category</label>
+                        <input type="text" id="report-category" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                     <div>
+                        <label for="report-subcategory" class="block text-sm font-medium text-gray-700">Sub-Category</label>
+                        <input type="text" id="report-subcategory" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="report-website" class="block text-sm font-medium text-gray-700">Website</label>
+                        <input type="text" id="report-website" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="report-subscription" class="h-4 w-4 text-blue-600 border-gray-300 rounded focus:ring-blue-500">
+                        <label for="report-subscription" class="ml-2 block text-sm text-gray-900">Is a subscription</label>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end space-x-3">
+                    <button type="button" id="cancel-report-button" class="bg-white py-2 px-4 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none">Cancel</button>
+                    <button type="submit" class="bg-blue-600 text-white font-semibold px-6 py-2 rounded-lg hover:bg-blue-700">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        lucide.createIcons();
+
+        // --- Mobile Menu ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // --- Gemini API Integration ---
+        const apiKey = ""; // This will be handled by the execution environment.
+        const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+
+        // --- Transaction Clarifier ---
+        const clarifyButton = document.getElementById('clarify-button');
+        const transactionInput = document.getElementById('transaction-input');
+        const clarifyResultDiv = document.getElementById('clarify-result');
+        let lastEnrichedData = null;
+
+        const genericLogos = {
+            // Sub-categories
+            'Restaurants': 'https://placehold.co/60x60/f97316/FFFFFF?text=RE',
+            'Coffeeshop': 'https://placehold.co/60x60/78350f/FFFFFF?text=CF',
+            'Supermarket': 'https://placehold.co/60x60/22c55e/FFFFFF?text=SM',
+            'Online Marketplace': 'https://placehold.co/60x60/4f46e5/FFFFFF?text=OM',
+            'Convenience Store': 'https://placehold.co/60x60/16a34a/FFFFFF?text=CS',
+            'Bikes & Scooters': 'https://placehold.co/60x60/f59e0b/FFFFFF?text=BS',
+            'Plane & Train Tickets': 'https://placehold.co/60x60/0ea5e9/FFFFFF?text=PT',
+            'Gaming': 'https://placehold.co/60x60/8b5cf6/FFFFFF?text=GM',
+            'Online Services': 'https://placehold.co/60x60/64748b/FFFFFF?text=OS',
+            'Furniture': 'https://placehold.co/60x60/3b82f6/FFFFFF?text=FN',
+            'Department Stores': 'https://placehold.co/60x60/4f46e5/FFFFFF?text=DS',
+            'Household Serivces': 'https://placehold.co/60x60/14b8a6/FFFFFF?text=HS',
+            'Government Fees': 'https://placehold.co/60x60/78716c/FFFFFF?text=GF',
+            'Gifting': 'https://placehold.co/60x60/ec4899/FFFFFF?text=GI',
+            // Main Categories
+            'Groceries': 'https://placehold.co/60x60/22c55e/FFFFFF?text=GR',
+            'Dining': 'https://placehold.co/60x60/f97316/FFFFFF?text=DN',
+            'Shopping': 'https://placehold.co/60x60/3b82f6/FFFFFF?text=SH',
+            'Transportation': 'https://placehold.co/60x60/f59e0b/FFFFFF?text=TR',
+            'Entertainment': 'https://placehold.co/60x60/8b5cf6/FFFFFF?text=EN',
+            'Services': 'https://placehold.co/60x60/64748b/FFFFFF?text=SV',
+            'Travel': 'https://placehold.co/60x60/0ea5e9/FFFFFF?text=TV',
+            'Household': 'https://placehold.co/60x60/14b8a6/FFFFFF?text=HH',
+            'Financial Services': 'https://placehold.co/60x60/10b981/FFFFFF?text=FS',
+            'Government Services': 'https://placehold.co/60x60/78716c/FFFFFF?text=GS',
+            'Education': 'https://placehold.co/60x60/a855f7/FFFFFF?text=ED',
+            'Charity & Gifts': 'https://placehold.co/60x60/ec4899/FFFFFF?text=CG',
+            'Default': 'https://placehold.co/60x60/9ca3af/FFFFFF?text=TX'
+        };
+
+        // Helper to safely parse JSON from Gemini response
+        const parseJsonFromText = (text) => {
+            const match = text.match(/```json\n([\s\S]*?)\n```/);
+            if (match && match[1]) {
+                try {
+                    return JSON.parse(match[1]);
+                } catch (e) {
+                     console.error("Failed to parse JSON from code block:", e);
+                }
+            }
+            try {
+                return JSON.parse(text);
+            } catch (e) {
+                console.error("Failed to parse JSON from plain text:", e);
+                console.error("Original text was:", text);
+                return null;
+            }
+        };
+        
+        // Helper to render the result card with all new fields
+        const renderResult = (data) => {
+            lastEnrichedData = data; // Store data for the report modal
+            // Tiered fallback for logos: Real URL > Sub-category Icon > Category Icon > Default Icon
+            const fallbackLogo = genericLogos[data.subCategory] || genericLogos[data.category] || genericLogos['Default'];
+            const logoUrl = data.logoUrl || fallbackLogo;
+            const websiteLink = data.website ? `<a href="${data.website}" target="_blank" class="text-blue-500 hover:underline text-sm flex items-center gap-1"><i data-lucide="link" class="w-3 h-3"></i>Visit Website</a>` : '<span class="text-gray-400 text-sm">No website found</span>';
+            const subscriptionIcon = data.isSubscription 
+                ? `<i data-lucide="check-circle-2" class="w-5 h-5 text-green-500"></i>` 
+                : `<i data-lucide="x-circle" class="w-5 h-5 text-gray-400"></i>`;
+            
+            clarifyResultDiv.innerHTML = `
+                <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-md w-full animate-fade-in space-y-4">
+                    <div class="flex items-center space-x-4">
+                        <img src="${logoUrl}" alt="${data.merchantName} Logo" class="w-16 h-16 rounded-lg bg-gray-200 object-contain" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='${fallbackLogo}';">
+                        <div class="flex-grow">
+                            <p class="font-bold text-xl text-gray-900">${data.merchantName}</p>
+                            <p class="text-gray-500">${data.category} / ${data.subCategory || 'General'}</p>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 pt-4 space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">Website:</span>
+                            ${websiteLink}
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">Subscription:</span>
+                            ${subscriptionIcon}
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-gray-600 font-medium">Carbon Footprint:</span>
+                            <span class="font-semibold text-green-700 flex items-center gap-1">
+                                <i data-lucide="leaf" class="w-4 h-4"></i>
+                                ${data.carbonFootprintKg} kg CO₂e <span class="text-gray-500 font-normal">/ 1 SAR</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="border-t border-gray-200 pt-3 text-center">
+                        <button id="report-details-button" class="text-xs text-gray-500 hover:text-blue-600 hover:underline">Report wrong details</button>
+                    </div>
+                </div>
+            `;
+            lucide.createIcons();
+            // Attach event listener to the new button
+            document.getElementById('report-details-button').addEventListener('click', openReportModal);
+        }
+        
+        const handleClarify = async (inputText) => {
+             if (!inputText) {
+                if(clarifyResultDiv) clarifyResultDiv.innerHTML = `<p class="text-red-500">Please enter a transaction description.</p>`;
+                return;
+            }
+
+            if(clarifyResultDiv) clarifyResultDiv.innerHTML = `<div class="loader"></div>`;
+
+            try {
+                // --- STEP 1: Get Enrichment Data (without logo) ---
+                const enrichmentPrompt = `You are a financial data enrichment API. For the transaction string: "${inputText}", perform these tasks:
+                1.  **Analyze File First**: Look for a fuzzy match for "${inputText}" in the 'Name' column of the file 'ksa brands.csv'.
+                2.  **Enrich**:
+                    * If a match is found, use the data from that row ('Name', 'Category', 'Sub category', 'Website').
+                    * If no match is found, use your general knowledge to identify the merchant name, a suitable category, and sub-category.
+                3.  **Find Website**: If not in the file, find an official website or social media URL.
+                4.  **Check Subscription**: Determine if the merchant is a subscription service. Return a boolean \`isSubscription\`.
+                5.  **Calculate Carbon Footprint**: Estimate the carbon footprint in kg of CO2 equivalent per 1 SAR spent for the merchant's sub-category. Provide a numeric value for \`carbonFootprintKg\`.
+                
+                **Output**: Return ONLY a single, clean JSON object with the following keys: \`merchantName\`, \`category\`, \`subCategory\`, \`website\`, \`isSubscription\`, \`carbonFootprintKg\`. Do not add any explanation.`;
+                
+                let response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: enrichmentPrompt }] }] })
+                });
+
+                if (!response.ok) throw new Error(`API request failed (Enrichment): ${response.status}`);
+                
+                let result = await response.json();
+                if (!result.candidates || !result.candidates[0].content.parts[0].text) throw new Error("Invalid enrichment response from API");
+
+                const enrichedData = parseJsonFromText(result.candidates[0].content.parts[0].text);
+                if (!enrichedData) throw new Error('Failed to parse enrichment data.');
+
+                // --- STEP 2: Dedicated Logo Search ---
+                const logoPrompt = `You are a brand asset specialist. Your only job is to find the official logo for the brand "${enrichedData.merchantName}".
+                **CRITICAL LOGO SEARCH**: Your most important, non-negotiable task is to find the official logo. You MUST crawl the web (Google Images, official websites) and return a direct, public URL to an image file (e.g., a URL ending in .png, .svg, .jpg). DO NOT return a URL to a webpage.
+                Examples of correct URLs:
+                - "McDonald's": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/McDonald%27s_Golden_Arches.svg/1200px-McDonald%27s_Golden_Arches.svg.png"
+                - "Netflix": "https://upload.wikimedia.org/wikipedia/commons/0/08/Netflix_2015_logo.svg"
+                - "Amazon": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Amazon_logo.svg"
+                If after an exhaustive search you cannot find a direct image URL, and only then, return null for logoUrl.
+                
+                **Output**: Return ONLY a single, clean JSON object with one key: \`logoUrl\`. Do not add any explanation.`;
+
+                response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: logoPrompt }] }] })
+                });
+
+                if (!response.ok) {
+                    console.warn(`API request failed (Logo Search): ${response.status}. Proceeding without logo.`);
+                    enrichedData.logoUrl = null; // Proceed without a logo if this call fails
+                } else {
+                    result = await response.json();
+                    if (result.candidates && result.candidates[0].content.parts[0].text) {
+                        const logoData = parseJsonFromText(result.candidates[0].content.parts[0].text);
+                        enrichedData.logoUrl = logoData ? logoData.logoUrl : null;
+                    } else {
+                        enrichedData.logoUrl = null;
+                    }
+                }
+                
+                return enrichedData;
+
+            } catch (error) {
+                console.error("Error clarifying transaction:", error);
+                if(clarifyResultDiv) clarifyResultDiv.innerHTML = `<p class="text-red-500">Sorry, we couldn't clarify this transaction right now. Please try another.</p>`;
+                return null;
+            }
+        };
+
+        clarifyButton.addEventListener('click', async () => {
+            const enriched = await handleClarify(transactionInput.value.trim());
+            if (enriched) {
+                renderResult(enriched);
+            }
+        });
+
+        transactionInput.addEventListener('keyup', async (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                const enriched = await handleClarify(transactionInput.value.trim());
+                if (enriched) {
+                    renderResult(enriched);
+                }
+            }
+        });
+
+
+        // --- Contact Form AI Helper & Submission ---
+        const contactForm = document.getElementById('contact-form');
+        const generateMessageButton = document.getElementById('generate-message-button');
+        const nameInput = document.getElementById('name');
+        const messageTextarea = document.getElementById('message');
+        const contactSubmitButton = document.getElementById('contact-submit-button');
+        const contactSuccessMessage = document.getElementById('contact-success-message');
+
+        generateMessageButton.addEventListener('click', async () => {
+            const userName = nameInput.value.trim();
+            if (!userName) {
+                messageTextarea.placeholder = "Please enter your name first.";
+                return;
+            }
+
+            const originalButtonContent = generateMessageButton.innerHTML;
+            generateMessageButton.innerHTML = `<div class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>`;
+            generateMessageButton.disabled = true;
+
+            const prompt = `Write a short, friendly, and professional message (2-3 sentences) for a contact form. The user's name is "${userName}" and they are interested in CloveData's data enrichment platform.`;
+
+            try {
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+                });
+                
+                if (!response.ok) throw new Error('API Error');
+
+                const result = await response.json();
+                const generatedText = result.candidates[0].content.parts[0].text;
+                messageTextarea.value = generatedText.replace(/```/g, ''); // Clean up potential markdown
+
+            } catch (error) {
+                console.error("Error generating message:", error);
+                messageTextarea.placeholder = "Could not generate a message. Please write your own.";
+            } finally {
+                generateMessageButton.innerHTML = originalButtonContent;
+                generateMessageButton.disabled = false;
+                lucide.createIcons();
+            }
+        });
+        
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(contactForm);
+            const originalButtonText = contactSubmitButton.innerHTML;
+            contactSubmitButton.innerHTML = 'Sending...';
+            contactSubmitButton.disabled = true;
+
+            try {
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    contactForm.reset();
+                    contactSuccessMessage.classList.remove('hidden');
+                    setTimeout(() => {
+                        contactSuccessMessage.classList.add('hidden');
+                    }, 4000);
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Form submission error:', error);
+                alert('There was a problem sending your message. Please try again.');
+            } finally {
+                 contactSubmitButton.innerHTML = originalButtonText;
+                 contactSubmitButton.disabled = false;
+            }
+        });
+        
+        // --- Tab functionality ---
+        const singleTab = document.getElementById('single-tab');
+        const bulkTab = document.getElementById('bulk-tab');
+        const singlePanel = document.getElementById('single-panel');
+        const bulkPanel = document.getElementById('bulk-panel');
+
+        singleTab.addEventListener('click', () => {
+            singleTab.classList.add('tab-active');
+            bulkTab.classList.remove('tab-active');
+            singlePanel.classList.remove('hidden');
+            bulkPanel.classList.add('hidden');
+        });
+
+        bulkTab.addEventListener('click', () => {
+            bulkTab.classList.add('tab-active');
+            singleTab.classList.remove('tab-active');
+            bulkPanel.classList.remove('hidden');
+            singlePanel.classList.add('hidden');
+        });
+
+        // --- Info Tooltip Logic ---
+        const singleInfoIcon = document.getElementById('single-info-icon').parentElement;
+        const bulkInfoIcon = document.getElementById('bulk-info-icon').parentElement;
+        const singleInfoTooltip = document.getElementById('single-info-tooltip');
+        const bulkInfoTooltip = document.getElementById('bulk-info-tooltip');
+
+        function setupTooltip(icon, tooltip) {
+            icon.addEventListener('mouseenter', () => tooltip.classList.remove('hidden'));
+            icon.addEventListener('mouseleave', () => tooltip.classList.add('hidden'));
+            icon.addEventListener('click', (e) => {
+                e.stopPropagation();
+                tooltip.classList.toggle('hidden');
+            });
+        }
+
+        setupTooltip(singleInfoIcon, singleInfoTooltip);
+        setupTooltip(bulkInfoIcon, bulkInfoTooltip);
+        
+        document.addEventListener('click', () => {
+            singleInfoTooltip.classList.add('hidden');
+            bulkInfoTooltip.classList.add('hidden');
+        });
+
+
+        // --- Bulk Upload Logic ---
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const bulkProgress = document.getElementById('bulk-progress');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const bulkResult = document.getElementById('bulk-result');
+        const downloadButton = document.getElementById('download-button');
+        let enrichedDataForDownload = [];
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFileUpload(e.target.files));
+        
+        // Drag and drop functionality
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('border-blue-500', 'bg-blue-50');
+        });
+        uploadArea.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+        });
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('border-blue-500', 'bg-blue-50');
+            handleFileUpload(e.dataTransfer.files);
+        });
+
+        async function handleFileUpload(files) {
+            if (!files.length) return;
+            const file = files[0];
+            
+            bulkProgress.classList.remove('hidden');
+            progressText.textContent = `Reading file: ${file.name}`;
+            progressBar.style.width = '0%';
+            bulkResult.classList.add('hidden');
+            enrichedDataForDownload = [];
+
+            const reader = new FileReader();
+            reader.onload = async (e) => {
+                const data = new Uint8Array(e.target.result);
+                const workbook = XLSX.read(data, {type: 'array'});
+                const sheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[sheetName];
+                const jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+                
+                const transactions = jsonData.slice(0, 10).map(row => row[0]).filter(Boolean);
+                
+                if(transactions.length === 0) {
+                    progressText.textContent = "No transactions found in the first column.";
+                    return;
+                }
+
+                let processedCount = 0;
+                for (const transaction of transactions) {
+                    progressText.textContent = `Enriching transaction ${processedCount + 1} of ${transactions.length}...`;
+                    
+                    const enriched = await handleClarify(transaction);
+
+                    if (enriched) {
+                         enrichedDataForDownload.push({
+                            'Original Description': transaction,
+                            'Enriched Merchant': enriched.merchantName,
+                            'Category': enriched.category,
+                            'Sub-Category': enriched.subCategory,
+                            'Website URL': enriched.website,
+                            'Logo URL': enriched.logoUrl,
+                            'Is Subscription': enriched.isSubscription ? 'Yes' : 'No',
+                            'Carbon Footprint (kg CO₂e)': enriched.carbonFootprintKg
+                        });
+                    } else {
+                         enrichedDataForDownload.push({ 'Original Description': transaction, 'Enriched Merchant': 'Error' });
+                    }
+                   
+                    processedCount++;
+                    progressBar.style.width = `${(processedCount / transactions.length) * 100}%`;
+                }
+
+                progressText.textContent = "Enrichment complete!";
+                bulkResult.classList.remove('hidden');
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        downloadButton.addEventListener('click', () => {
+            const worksheet = XLSX.utils.json_to_sheet(enrichedDataForDownload);
+            const workbook = XLSX.utils.book_new();
+            XLSX.utils.book_append_sheet(workbook, worksheet, "Enriched Transactions");
+            XLSX.writeFile(workbook, "CloveData_Enriched_Transactions.xlsx");
+        });
+        
+        // --- Report Modal Logic ---
+        const reportModal = document.getElementById('report-modal');
+        const closeModalButton = document.getElementById('close-modal-button');
+        const cancelReportButton = document.getElementById('cancel-report-button');
+        const reportForm = document.getElementById('report-form');
+        const reportSuccessMessage = document.getElementById('report-success-message');
+
+        function openReportModal() {
+            if (!lastEnrichedData) return;
+            
+            // Pre-fill the form
+            document.getElementById('report-merchant').value = lastEnrichedData.merchantName || '';
+            document.getElementById('report-category').value = lastEnrichedData.category || '';
+            document.getElementById('report-subcategory').value = lastEnrichedData.subCategory || '';
+            document.getElementById('report-website').value = lastEnrichedData.website || '';
+            document.getElementById('report-subscription').checked = lastEnrichedData.isSubscription || false;
+
+            reportModal.classList.remove('hidden');
+        }
+
+        function closeReportModal() {
+            reportModal.classList.add('hidden');
+        }
+
+        closeModalButton.addEventListener('click', closeReportModal);
+        cancelReportButton.addEventListener('click', closeReportModal);
+
+        reportForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            closeReportModal();
+            reportSuccessMessage.textContent = 'Thanks! Our team will review your report shortly.';
+            reportSuccessMessage.classList.remove('hidden');
+            setTimeout(() => {
+                reportSuccessMessage.classList.add('hidden');
+            }, 4000);
+        });
+        
+        // --- Page Switching Logic ---
+        const homePage = document.getElementById('home-page');
+        const useCasesPage = document.getElementById('use-cases-page');
+        const navLinks = {
+            'use-cases': document.getElementById('nav-use-cases'),
+            'features': document.getElementById('nav-features'),
+            'benefits': document.getElementById('nav-benefits'),
+            'contact': document.getElementById('nav-contact')
+        };
+        const mobileNavLinks = document.querySelectorAll('.nav-mobile-link');
+
+        function showPage(pageId) {
+            window.scrollTo(0, 0);
+            if (pageId === 'use-cases') {
+                homePage.classList.add('hidden');
+                useCasesPage.classList.remove('hidden');
+                Object.values(navLinks).forEach(l => l.classList.remove('nav-active'));
+                navLinks['use-cases'].classList.add('nav-active');
+            } else {
+                useCasesPage.classList.add('hidden');
+                homePage.classList.remove('hidden');
+                Object.values(navLinks).forEach(l => l.classList.remove('nav-active'));
+                if (pageId && pageId !== 'home') {
+                    const targetElement = document.getElementById(pageId);
+                    if(targetElement) targetElement.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        }
+
+        document.getElementById('logo-link').addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('home');
+        });
+
+        navLinks['use-cases'].addEventListener('click', (e) => {
+            e.preventDefault();
+            showPage('use-cases');
+        });
+        
+        ['features', 'benefits', 'contact'].forEach(id => {
+            navLinks[id].addEventListener('click', (e) => {
+                e.preventDefault();
+                showPage(id);
+            });
+        });
+        
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = e.target.getAttribute('href').substring(1);
+                 showPage(pageId);
+            });
+        });
+
+    </script>
+</body>
+</html>
